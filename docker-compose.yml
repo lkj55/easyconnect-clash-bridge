@@ -1,0 +1,20 @@
+services:
+  easyconnect:
+    image: ${EC_IMAGE:-hagb/docker-easyconnect:7.6.7}
+    container_name: ${CONTAINER:-ec}
+    restart: unless-stopped
+    devices:
+      - /dev/net/tun
+    cap_add:
+      - NET_ADMIN
+    ports:
+      # 只绑 127.0.0.1：对外暴露交给 scripts/relay.py 或 netsh portproxy
+      - "127.0.0.1:${SOCKS_PORT:-1080}:1080"
+      - "127.0.0.1:8888:8888"
+      - "127.0.0.1:5901:5901"
+    environment:
+      PASSWORD: ${VNC_PASSWORD:-changeme}
+      URLWIN: "1"
+    volumes:
+      # 保存登录态，容器重建后不用重新输密码
+      - ./ecdata:/root

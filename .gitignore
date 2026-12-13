@@ -1,0 +1,16 @@
+# 本地私密配置
+.env
+ecdata/
+novnc/
+venv/
+
+# 生成物：含你自己学校的路由白名单和网关地址，一律不要提交
+routes*.txt
+*-clash.yaml
+*-merge.yaml
+*campus*.yaml
+*.local.yaml
+
+# 运行时
+*.log
+__pycache__/
